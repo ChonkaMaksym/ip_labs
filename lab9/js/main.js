@@ -1,0 +1,16 @@
+'use strict';
+const output = document.querySelector('#console-output');
+const hint = document.querySelector('#console-hint');
+function print(label,value,error=false){const p=document.createElement('p');p.className='output-row'+(error?' error':'');const s=document.createElement('span');s.className='output-key';s.textContent=label;const c=document.createElement('code');c.textContent=value;p.append(s,c);output.append(p)}
+function begin(title){console.group('ЛР №9 · '+title);const h=document.createElement('h3');h.textContent=title;output.append(h);hint.hidden=true}
+function end(){console.groupEnd()}
+function runHoisting(){begin('Завдання 1. Ініціалізація та hoisting');console.log('var до ініціалізації:',a);print('console.log(a) до var a = 10',String(a));var a=10;print('var a після ініціалізації',String(a));try{console.log(b)}catch(e){console.log('let b до ініціалізації:',e.name);print('let b до ініціалізації',e.name,true)}let b=20;print('let b після ініціалізації',String(b));try{console.log(c)}catch(e){console.log('const c до ініціалізації:',e.name);print('const c до ініціалізації',e.name,true)}const c=30;print('const c після ініціалізації',String(c));end()}
+function runScope(){begin('Завдання 2. Область видимості');function testScope(){if(true){var x=5;let y=10;const z=15}print('var x поза if',String(x));console.log('var x поза if:',x);try{console.log(y)}catch(e){print('let y поза if',e.name,true)}try{console.log(z)}catch(e){print('const z поза if',e.name,true)}}testScope();end()}
+function runCoercion(){begin('Завдання 3. Приведення типів');const vals=[['5 + "5"',5+'5'],['"5" - 2','5'-2],['true + false',true+false],['null + 1',null+1],['undefined + 1',undefined+1],['0 == false',0==false],['0 === false',0===false]];for(const [label,v] of vals){console.log(label,'→',v);print(label,String(v))}end()}
+function runObject(){begin('Завдання 4. const та Object.freeze');const person={name:'John',age:30};person.age=31;person.city='New York';print('Після зміни age та city',JSON.stringify(person));try{person={name:'Alice',age:25}}catch(e){console.log('Переприсвоєння const:',e.name);print('Переприсвоєння person',e.name,true)}Object.freeze(person);const changed=Reflect.set(person,'age',32),added=Reflect.set(person,'country','Ukraine');console.log('Об’єкт заморожено:',Object.isFrozen(person));print('Object.isFrozen(person)',String(Object.isFrozen(person)));print('Спроба змінити age',String(changed));print('Спроба додати country',String(added));print('person після freeze',JSON.stringify(person));end()}
+function checkType(value){return typeof value}
+function runTypes(){begin('Завдання 5. checkType(value)');for(const [label,value] of [['10',10],['"Hello"','Hello'],['null',null],['true',true],['undefined',undefined],['[]',[]],['{}',{}]]){const type=checkType(value);console.log('checkType('+label+') →',type);print('checkType('+label+')',type)}end()}
+const actions={hoisting:runHoisting,scope:runScope,coercion:runCoercion,object:runObject,types:runTypes};
+document.querySelectorAll('[data-run]').forEach(button=>button.addEventListener('click',()=>actions[button.dataset.run]()));
+document.querySelector('#clear-output').addEventListener('click',()=>{output.replaceChildren();hint.hidden=false;console.clear()});
+window.checkType=checkType;window.runLab9=actions;
