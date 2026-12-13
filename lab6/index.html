@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Лабораторна робота №6: плаваючі елементи, багатоколонковий макет, position і модальне вікно.">
+  <title>Лабораторна робота №6 — CSS макет</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="На головну сторінку">
+      <span class="brand-mark" aria-hidden="true">PI</span>
+      <span>Програмування в Internet</span>
+    </a>
+    <p class="student-line">Чонка Максим Андрійович <span>·</span> ІП-41</p>
+  </header>
+
+  <nav class="site-nav" aria-label="Основна навігація">
+    <div class="nav-inner">
+      <ul class="menu-level-one">
+        <li><a class="nav-link" href="../">Головна</a></li>
+        <li class="has-submenu">
+          <a class="nav-link" href="#section-1">Лабораторні роботи <span aria-hidden="true">⌄</span></a>
+          <ol class="menu-level-two">
+            <li><a href="../lab1/index.html">Lab1 — Лабораторна робота №1</a></li>
+            <li><a href="../lab2/index.html">Lab2 — Створення меню сайту</a></li>
+            <li><a href="../lab3/index.html">Lab3 — Графіка та мультимедіа</a></li>
+            <li><a href="../lab4/index.html">Lab4 — Анкета студента</a></li>
+            <li><a href="../lab5/index.html">Lab5 — CSS і Developer Tools</a></li>
+            <li><a href="./index.html" aria-current="page">Lab6 — Float, колонки, модальне вікно</a></li>
+          </ol>
+        </li>
+      </ul>
+      <span class="nav-note">Лабораторна робота №6 · 2026</span>
+    </div>
+  </nav>
+
+  <main class="lab6-page">
+    <article class="lab6-article">
+      <header class="lab6-titlebar">
+        <h1>Лабораторна робота №6</h1>
+      </header>
+
+      <section class="lab6-section" id="section-1" aria-labelledby="section-1-title">
+        <h2 id="section-1-title">Секція 1: Обтікання тексту</h2>
+        <img class="float-image" src="img/image.svg" alt="Зелена SVG-ілюстрація з написом SVG Image">
+        <p class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin euismod, felis ut porttitor convallis, velit nisi fringilla nunc, nec malesuada libero nulla sit amet neque. Ut et velit a sapien facilisis viverra sit amet a risus. Integer et velit nec odio tincidunt posuere at eget eros. Nullam auctor ex sed magna fermentum, eget scelerisque lacus malesuada. Aenean fringilla ante ut ligula sollicitudin. Sed a eros vitae ligula venenatis malesuada. Curabitur malesuada, magna et sodales euismod, felis erat rutrum justo.</p>
+        <p class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse non eros vel nisi dapibus lacinia nec vel augue. Integer scelerisque magna vel mi vestibulum, quis ultricies ex faucibus. Vivamus condimentum mi quis magna vehicula sagittis. Donec at arcu sed nunc sodales posuere. Vestibulum scelerisque id eros non lacinia. Mauris eu risus euismod, congue sapien quis, fermentum felis.</p>
+        <p class="text clear">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam congue libero justo, ut facilisis magna pretium et. Vivamus varius nunc sed fermentum viverra. Mauris suscipit tristique nisl, ut auctor eros hendrerit nec. Nullam interdum at lacus nec vehicula. Aliquam posuere risus sit amet malesuada mollis. Donec et ex vel arcu fermentum volutpat.</p>
+        <img class="float-image" src="img/image.svg" alt="Друга зелена SVG-ілюстрація">
+        <p class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin euismod, felis ut porttitor convallis, velit nisi fringilla nunc, nec malesuada libero nulla sit amet neque. Ut et velit a sapien facilisis viverra sit amet a risus. Integer et velit nec odio tincidunt posuere at eget eros. Nullam auctor ex sed magna fermentum, eget scelerisque lacus malesuada. Aenean fringilla ante ut ligula sollicitudin. Sed a eros vitae ligula venenatis malesuada. Curabitur malesuada, magna et sodales euismod, felis erat rutrum justo.</p>
+        <p class="text clear">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse non eros vel nisi dapibus lacinia nec vel augue. Integer scelerisque magna vel mi vestibulum, quis ultricies ex faucibus. Vivamus condimentum mi quis magna vehicula sagittis. Donec at arcu sed nunc sodales posuere. Vestibulum scelerisque id eros non lacinia. Mauris eu risus euismod, congue sapien quis, fermentum felis.</p>
+        <p class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam congue libero justo, ut facilisis magna pretium et. Vivamus varius nunc sed fermentum viverra. Mauris suscipit tristique nisl, ut auctor eros hendrerit nec. Nullam interdum at lacus nec vehicula. Aliquam posuere risus sit amet malesuada mollis. Donec et ex vel arcu fermentum volutpat.</p>
+      </section>
+
+      <section class="lab6-section" id="section-2" aria-labelledby="section-2-title">
+        <h2 id="section-2-title">Секція 2: Багатоколонковий макет</h2>
+        <div class="multicolumn-text">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin euismod, felis ut porttitor convallis, velit nisi fringilla nunc. Ut et velit a sapien facilisis viverra sit amet a risus. Integer et velit nec odio tincidunt posuere at eget eros. Nullam auctor ex sed magna fermentum, eget scelerisque lacus malesuada. Aenean fringilla ante ut ligula sollicitudin. Donec volutpat nisl at risus tincidunt, vitae tempus nulla vulputate.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer scelerisque magna vel mi vestibulum, quis ultricies ex faucibus. Vivamus condimentum mi quis magna vehicula sagittis. Vestibulum scelerisque id eros non lacinia. Mauris eu risus euismod, congue sapien quis, fermentum felis.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam congue libero justo, ut facilisis magna pretium et. Vivamus varius nunc sed fermentum viverra. Mauris suscipit tristique nisl, ut auctor eros hendrerit nec. Nullam interdum at lacus nec vehicula. Aliquam posuere risus sit amet malesuada mollis.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin euismod, felis ut porttitor convallis, velit nisi fringilla nunc. Ut et velit a sapien facilisis viverra sit amet a risus. Integer et velit nec odio tincidunt posuere at eget eros. Nullam auctor ex sed magna fermentum, eget scelerisque lacus malesuada. Aenean fringilla ante ut ligula sollicitudin. Donec volutpat nisl at risus tincidunt, vitae tempus nulla vulputate.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer scelerisque magna vel mi vestibulum, quis ultricies ex faucibus. Vivamus condimentum mi quis magna vehicula sagittis. Vestibulum scelerisque id eros non lacinia. Mauris eu risus euismod, congue sapien quis, fermentum felis.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam congue libero justo, ut facilisis magna pretium et. Vivamus varius nunc sed fermentum viverra. Mauris suscipit tristique nisl, ut auctor eros hendrerit nec. Nullam interdum at lacus nec vehicula. Aliquam posuere risus sit amet malesuada mollis.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin euismod, felis ut porttitor convallis, velit nisi fringilla nunc. Ut et velit a sapien facilisis viverra sit amet a risus. Integer et velit nec odio tincidunt posuere at eget eros. Nullam auctor ex sed magna fermentum, eget scelerisque lacus malesuada. Aenean fringilla ante ut ligula sollicitudin. Donec volutpat nisl at risus tincidunt, vitae tempus nulla vulputate.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer scelerisque magna vel mi vestibulum, quis ultricies ex faucibus. Vivamus condimentum mi quis magna vehicula sagittis. Vestibulum scelerisque id eros non lacinia. Mauris eu risus euismod, congue sapien quis, fermentum felis.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam congue libero justo, ut facilisis magna pretium et. Vivamus varius nunc sed fermentum viverra. Mauris suscipit tristique nisl, ut auctor eros hendrerit nec. Nullam interdum at lacus nec vehicula. Aliquam posuere risus sit amet malesuada mollis.</p>
+        </div>
+      </section>
+
+      <section class="lab6-section" id="section-3" aria-labelledby="section-3-title">
+        <h2 id="section-3-title">Секція 3: Модальне вікно — email-підписка</h2>
+        <button class="subscribe-button" id="subscribe-button" type="button">Підписатися</button>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer scelerisque magna vel mi vestibulum, quis ultricies ex faucibus. Vivamus condimentum mi quis magna vehicula sagittis. Vestibulum scelerisque id eros non lacinia.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam congue libero justo, ut facilisis magna pretium et. Vivamus varius nunc sed fermentum viverra. Mauris suscipit tristique nisl, ut auctor eros hendrerit nec.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur tincidunt nisi sit amet velit dictum, in suscipit libero aliquam. Suspendisse auctor sapien nec ligula dictum, eget efficitur purus malesuada.</p>
+        <p class="lab6-disclaimer">Демонстраційна форма перевіряє адресу браузером і не надсилає її на сервер.</p>
+      </section>
+    </article>
+  </main>
+
+  <dialog class="subscribe-modal" id="modal" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <button class="modal-close" type="button" aria-label="Закрити вікно">×</button>
+      <h2 id="modal-title">Підписка на оновлення</h2>
+      <p>Залиш адресу електронної пошти, щоб побачити роботу поля форми та HTML5-валідації.</p>
+      <form id="subscribe-form">
+        <label for="email">Введіть вашу електронну пошту:</label>
+        <div class="email-row">
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="name@example.com" required>
+          <button class="save-button" type="submit">Зберегти</button>
+        </div>
+      </form>
+      <p class="modal-status" id="modal-status" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <footer class="site-footer"><div><span>© 2026 Максим Чонка. Навчальний проєкт.</span><span>Фаховий коледж інформаційних технологій НУ «Львівська політехніка»</span></div></footer>
+</body>
+</html>

@@ -1,17 +1,137 @@
-<!DOCTYPE html>
-<html lang="uk"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Меню лабораторних робіт з дисципліни Програмування в Internet">
-<title>Програмування в Internet — лабораторні роботи</title>
-<style>
-:root{font:16px/1.6 system-ui,Arial,sans-serif;color:#172235;background:#eef3f9}*{box-sizing:border-box}body{margin:0}header{padding:2rem max(1rem,calc((100% - 1080px)/2));background:#123a63;color:white}h1{margin:0}header p{margin:.35rem 0 0;color:#d8e8f5}nav{padding:.8rem max(1rem,calc((100% - 1080px)/2));background:white;border-bottom:1px solid #d7e0eb}nav>ul{display:flex;gap:2rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}nav a{color:#154c75;font-weight:600;text-decoration:none}nav a:hover,nav a:focus{text-decoration:underline}nav ol{padding-left:1.5rem;font-weight:400}.layout{max-width:1080px;margin:2rem auto;padding:0 1rem;display:grid;grid-template-columns:2fr 1fr;gap:1.25rem}article,aside{background:white;border:1px solid #d5deea;border-radius:12px;padding:1.5rem}h2{color:#154c75;margin-top:0}aside li{margin:.5rem 0}footer{text-align:center;background:#e4ebf3;padding:1rem;color:#526274}@media(max-width:700px){.layout{grid-template-columns:1fr}nav>ul{display:block}nav>ul>li{margin:.5rem 0}}
-</style></head><body>
-<header><h1>Програмування в Internet</h1><p>Навчальний сайт лабораторних робіт · Чонка Максим Андрійович · ІП-41</p></header>
-<nav aria-label="Головне меню"><ul><li><a href="./">Головна — список робіт</a></li><li><a href="#labs">Лабораторні роботи</a><ol>
-<li><a href="lab1/index.html">Lab1 — Створення веб-сторінки зі статичним текстом та розміщення в інтернеті</a></li>
-<li><a href="lab2/index.html">Lab2 — Створення меню сайту. Розміщення проєкту в репозиторії GitHub</a></li>
-<li><a href="#lab3">Lab3 — Наступна лабораторна робота (буде додана пізніше)</a></li></ol></li></ul></nav>
-<main class="layout"><article><section id="labs" aria-labelledby="labs-title"><h2 id="labs-title">Лабораторні роботи</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae lectus at nibh consequat ullamcorper. Aenean imperdiet, justo sed dignissim finibus, erat arcu interdum velit, non gravida sem leo eget neque. Curabitur euismod lectus sed velit luctus, quis porttitor metus blandit. Pellentesque habitant morbi tristique senectus et netus.</p><p id="lab3"><strong>Lab3:</strong> сторінку наступної лабораторної роботи буде додано після отримання завдання.</p></section></article>
-<aside aria-labelledby="courses-title"><section><h2 id="courses-title">Інші курси</h2><p>Умовні приклади предметів коледжу та відповідних онлайн-курсів; фактичний перелік дисциплін студента не підтверджено.</p><ul>
-<li><a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener noreferrer">Основи програмування — CS50x (Harvard)</a></li><li><a href="https://www.freecodecamp.org/learn/front-end-development/" target="_blank" rel="noopener noreferrer">Веброзробка — freeCodeCamp</a></li><li><a href="https://www.netacad.com/courses/networking-basics/how-routers-work?courseLang=en-US" target="_blank" rel="noopener noreferrer">Комп’ютерні мережі — Cisco Networking Basics</a></li><li><a href="https://sqlbolt.com/" target="_blank" rel="noopener noreferrer">Бази даних — SQLBolt</a></li><li><a href="https://training.linuxfoundation.org/training/introduction-to-linux/" target="_blank" rel="noopener noreferrer">Операційні системи — Introduction to Linux</a></li>
-</ul></section></aside></main><footer><p>©Copyright 2026 by Максим Чонка. All rights reversed.</p></footer></body></html>
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Навчальний сайт лабораторних робіт з програмування в Internet">
+  <title>Лабораторні роботи | Програмування в Internet</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="На головну сторінку">
+      <span class="brand-mark" aria-hidden="true">PI</span>
+      <span>Програмування в Internet</span>
+    </a>
+    <p class="student-line">Чонка Максим Андрійович <span>·</span> ІП-41</p>
+  </header>
+
+  <nav class="site-nav" aria-label="Основна навігація">
+    <div class="nav-inner">
+      <!-- Перший рівень навігації оформлений невпорядкованим списком. -->
+      <ul class="menu-level-one">
+        <li><a class="nav-link" href="./">Головна</a></li>
+        <li class="has-submenu">
+          <a class="nav-link" href="#labs">Лабораторні роботи <span aria-hidden="true">⌄</span></a>
+          <!-- Другий рівень меню — впорядкований список за вимогами методички. -->
+          <ol class="menu-level-two">
+            <li><a href="lab1/index.html">Lab1 — Лабораторна робота №1</a></li>
+            <li><a href="lab2/index.html">Lab2 — Створення меню сайту</a></li>
+            <li><a href="lab3/index.html">Lab3 — Графіка та мультимедіа</a></li>
+            <li><a href="lab4/index.html">Lab4 — Анкета студента</a></li>
+            <li><a href="lab5/index.html">Lab5 — CSS і Developer Tools</a></li>
+            <li><a href="lab6/index.html">Lab6 — Float, колонки та модальне вікно</a></li>
+            <li><a href="lab7/index.html">Lab7 — Flexbox, Grid і адаптивні новини</a></li>
+            <li><a href="lab8/index.html">Lab8 — SCSS та адаптивні стилі</a></li>
+            <li><a href="lab9/index.html">Lab9 — JavaScript: змінні та типи</a></li>
+          </ol>
+        </li>
+      </ul>
+      <span class="nav-note">Навчальний проєкт · 2026</span>
+    </div>
+  </nav>
+
+  <main class="page-shell">
+    <article class="main-content">
+      <section id="labs" class="hero-card" aria-labelledby="labs-title">
+        <p class="eyebrow">Портфоліо студента</p>
+        <h1 id="labs-title">Лабораторні роботи</h1>
+        <p class="lead">Навчальні роботи з дисципліни «Програмування в Internet» у зручній навігації.</p>
+        <div class="hero-meta"><span>Фаховий коледж інформаційних технологій</span><span>Львівська політехніка</span></div>
+      </section>
+
+      <section class="intro-section" aria-labelledby="intro-title">
+        <div class="section-heading"><span class="section-index">01</span><h2 id="intro-title">Про цей проєкт</h2></div>
+        <p class="lorem-copy">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere, erat a tristique varius, ligula neque tincidunt nibh, vitae feugiat nibh lorem at erat. Vivamus finibus sapien sed massa consequat, a posuere tortor feugiat. Sed non sem sed augue tempus pretium. Curabitur tincidunt, urna id commodo gravida, justo neque vulputate nisl, quis placerat nibh arcu vitae mi. Donec vitae libero at lectus dignissim posuere. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</p>
+      </section>
+
+      <section class="work-grid" aria-label="Список лабораторних робіт">
+        <a class="work-card muted-card" href="lab1/index.html">
+          <span class="card-topline">LAB 01 <span class="status status-draft">Заготовка</span></span>
+          <h2>Лабораторна робота №1</h2>
+          <p>Сторінка підготовлена для майбутнього розміщення справжньої роботи.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="work-card" href="lab2/index.html">
+          <span class="card-topline">LAB 02 <span class="status status-ready">Виконується</span></span>
+          <h2>Створення меню сайту</h2>
+          <p>Семантична структура, вкладена навігація та публікація проєкту.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="work-card" href="lab3/index.html">
+          <span class="card-topline">LAB 03 <span class="status status-ready">Готово</span></span>
+          <h2>Графіка та мультимедіа</h2>
+          <p>Логотип, відео, аудіо, YouTube iframe та карта Львова.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="work-card" href="lab4/index.html">
+          <span class="card-topline">LAB 04 <span class="status status-ready">Готово</span></span>
+          <h2>Анкета студента</h2>
+          <p>HTML5-форма з валідацією, групуванням полів і різними типами введення.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="work-card" href="lab5/index.html">
+          <span class="card-topline">LAB 05 <span class="status status-ready">Готово</span></span>
+          <h2>CSS і Chrome Developer Tools</h2>
+          <p>Блочна модель, шрифти й кольори на прикладі блоку подій ЛПНУ.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="work-card" href="lab6/index.html">
+          <span class="card-topline">LAB 06 <span class="status status-ready">Готово</span></span>
+          <h2>Float, колонки та модальне вікно</h2>
+          <p>Плаваючий елемент, багатоколонковий текст і модальне вікно.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="work-card" href="lab7/index.html">
+          <span class="card-topline">LAB 07 <span class="status status-ready">Готово</span></span>
+          <h2>Flexbox, Grid і адаптивні новини</h2>
+          <p>Гнучкий заголовок, CSS Grid і три брейкпоінти для карток новин.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="work-card" href="lab8/index.html">
+          <span class="card-topline">LAB 08 <span class="status status-ready">Готово</span></span>
+          <h2>SCSS та адаптивна сторінка</h2>
+          <p>Змінні, вкладені правила, mixin брейкпоінтів і мобільна сітка.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="work-card" href="lab9/index.html">
+          <span class="card-topline">LAB 09 <span class="status status-ready">Готово</span></span>
+          <h2>JavaScript: змінні та типи</h2>
+          <p>Ініціалізація, hoisting, scope, приведення типів і функція checkType.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+      </section>
+    </article>
+
+    <aside class="sidebar" aria-labelledby="courses-title">
+      <div class="sidebar-card">
+        <p class="eyebrow">Розвивай навички</p>
+        <h2 id="courses-title">Інші курси</h2>
+        <p class="sidebar-intro">Безкоштовні матеріали для самостійного навчання.</p>
+        <ul class="course-list">
+          <li><a href="https://www.freecodecamp.org/learn/responsive-web-design/" target="_blank" rel="noopener noreferrer"><span>01</span>Веброзробка</a></li>
+          <li><a href="https://www.programiz.com/python-programming/" target="_blank" rel="noopener noreferrer"><span>02</span>Python</a></li>
+          <li><a href="https://sqlbolt.com/" target="_blank" rel="noopener noreferrer"><span>03</span>Бази даних і SQL</a></li>
+          <li><a href="https://learngitbranching.js.org/?locale=uk" target="_blank" rel="noopener noreferrer"><span>04</span>Git</a></li>
+          <li><a href="https://www.netacad.com/courses/networking-basics" target="_blank" rel="noopener noreferrer"><span>05</span>Комп’ютерні мережі</a></li>
+        </ul>
+        <p class="sidebar-footnote">Посилання відкриваються у новій вкладці.</p>
+      </div>
+      <div class="quote-card"><span aria-hidden="true">✳</span><p>Крок за кроком<br>до нових знань.</p></div>
+    </aside>
+  </main>
+
+  <footer class="site-footer"><div><span>©Copyright 2026 by Максим Чонка. All rights reversed.</span><span>Фаховий коледж інформаційних технологій НУ «Львівська політехніка»</span></div></footer>
+</body>
+</html>
+
