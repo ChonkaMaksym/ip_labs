@@ -1,0 +1,254 @@
+/* Лабораторна №6: float, clear, багатоколонковий макет і позиціонування. */
+
+.lab6-page {
+  width: 100%;
+  margin: 0 auto;
+  background: #e9edf2;
+  color: #232b36;
+}
+
+.lab6-article {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  padding: 0 22px 32px;
+}
+
+.lab6-titlebar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: 0 -22px 0;
+  padding: 14px 18px;
+  color: #fff;
+  background: #2e6135;
+  text-align: center;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 14%);
+}
+
+.lab6-titlebar h1 {
+  margin: 0;
+  font-size: clamp(18px, 2.4vw, 26px);
+  line-height: 1.35;
+}
+
+.lab6-section {
+  margin: 18px 0 24px;
+  padding: 0 0 20px;
+  background: #f6f6f6;
+  border: 1px solid #d9dee5;
+  border-radius: 8px;
+  box-shadow: 0 5px 18px rgb(27 43 61 / 5%);
+}
+
+.lab6-section h2 {
+  position: sticky;
+  top: 57px;
+  z-index: 5;
+  margin: 0 0 16px;
+  padding: 12px 18px;
+  background: #f9f9f9;
+  border-bottom: 1px solid #d5d9df;
+  color: #273344;
+  font-size: clamp(17px, 2vw, 22px);
+  line-height: 1.35;
+}
+
+.lab6-section > p,
+.lab6-section > img,
+.multicolumn-text {
+  margin-right: 18px;
+  margin-left: 18px;
+}
+
+.lab6-section p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.float-image {
+  float: left;
+  width: 125px;
+  height: 125px;
+  margin-top: 0;
+  margin-bottom: 10px;
+  margin-right: 16px;
+  border: 1px solid #d5ded5;
+  object-fit: cover;
+}
+
+.text {
+  text-align: justify;
+}
+
+.clear {
+  clear: both;
+}
+
+.multicolumn-text {
+  column-width: 300px;
+  column-gap: 24px;
+  column-rule: 1px solid #d5d9df;
+  color: #394452;
+}
+
+.multicolumn-text p {
+  margin: 0 0 14px;
+  text-align: justify;
+  break-inside: avoid;
+}
+
+.subscribe-button,
+.save-button {
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 18px;
+  background: #4caf50;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.subscribe-button:hover,
+.save-button:hover {
+  background: #388e3c;
+}
+
+.subscribe-button:focus-visible,
+.save-button:focus-visible,
+.modal-close:focus-visible,
+.subscribe-modal input:focus-visible {
+  outline: 3px solid #2261d7;
+  outline-offset: 3px;
+}
+
+.lab6-disclaimer {
+  color: #596779;
+  font-size: 13px !important;
+}
+
+.subscribe-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: min(560px, calc(100% - 28px));
+  max-width: none;
+  max-height: min(620px, calc(100% - 28px));
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #d9dee5;
+  border-radius: 10px;
+  background: #fff;
+  color: #242b35;
+  box-shadow: 0 18px 60px rgb(0 0 0 / 32%);
+}
+
+.subscribe-modal::backdrop {
+  background: rgb(0 0 0 / 54%);
+}
+
+.modal-content {
+  position: relative;
+  min-height: 360px;
+  padding: 28px;
+}
+
+.modal-content h2 {
+  margin: 8px 34px 8px 0;
+  font-size: 22px;
+}
+
+.modal-content p,
+.modal-content label {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #eef1f4;
+  color: #283241;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.email-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.subscribe-modal input[type="email"] {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid #8b929b;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.modal-status {
+  min-height: 1.5em;
+  color: #28743b;
+  font-weight: 700;
+}
+
+@media (max-width: 680px) {
+  .lab6-article {
+    padding: 0 12px 20px;
+  }
+
+  .lab6-titlebar {
+    margin-right: -12px;
+    margin-left: -12px;
+  }
+
+  .lab6-section h2 {
+    top: 53px;
+    padding: 11px 13px;
+  }
+
+  .lab6-section > p,
+  .lab6-section > img,
+  .multicolumn-text {
+    margin-right: 13px;
+    margin-left: 13px;
+  }
+
+  .multicolumn-text {
+    column-width: 260px;
+    column-gap: 18px;
+  }
+}
+
+@media (max-width: 430px) {
+  .float-image {
+    width: 92px;
+    height: 92px;
+    margin-right: 12px;
+  }
+
+  .lab6-section p {
+    font-size: 13px;
+  }
+
+  .modal-content {
+    min-height: 300px;
+    padding: 24px 18px;
+  }
+
+  .email-row {
+    flex-direction: column;
+  }
+}
