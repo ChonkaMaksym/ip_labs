@@ -12,4 +12,4 @@
 
 Публікація: https://bespoke-dango-45b158.netlify.app/lab9/
 
-GitHub: https://github.com/lvivcollege8-crypto/ip_labs2/tree/main/lab9
+GitHub: https://github.com/ChonkaMaksym/ip_labs/tree/main/lab9
