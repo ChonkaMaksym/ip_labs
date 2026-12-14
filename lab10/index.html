@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Лабораторна робота №10 з JavaScript: цикли, числові ряди та оператор switch">
+  <title>ЛР №10 — Робота з циклами в JavaScript</title>
+  <link rel="stylesheet" href="../lab9/css/style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <!-- URL сторінки на GitHub: https://github.com/ChonkaMaksym/ip_labs/blob/main/lab10/index.html -->
+  <header>
+    <a href="../" class="brand">Програмування в Internet</a>
+    <span>Чонка Максим Андрійович · ІП-41</span>
+  </header>
+  <nav aria-label="Основна навігація">
+    <a href="../">Головна</a>
+    <a href="#tasks">Завдання</a>
+    <a href="#answers">Вихідний контроль</a>
+  </nav>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Лабораторна робота №10 · Варіант 2</p>
+      <h1>Робота з циклами в JavaScript</h1>
+      <p>Використовуємо вкладені цикли для шахової матриці, цикл <code>for</code> для суми геометричної прогресії та <code>while</code> разом із <code>switch</code> для калькулятора.</p>
+      <p class="meta">Виконав: Чонка Максим Андрійович · Група ІП-41 · Викладач: Ігор Тупичак</p>
+    </section>
+
+    <section class="how">
+      <h2>Як виконувати завдання</h2>
+      <ol>
+        <li>Натисніть «Запустити» біля потрібного завдання.</li>
+        <li>Введіть значення у вікнах <code>prompt()</code>.</li>
+        <li>Результати з’являться на сторінці та в Developer Tools → Console.</li>
+        <li>У калькуляторі введіть <code>end</code>, щоб завершити цикл.</li>
+      </ol>
+    </section>
+
+    <section id="tasks" class="grid" aria-label="Завдання лабораторної роботи">
+      <article>
+        <small>ЗАВДАННЯ 1</small>
+        <h2>Шахова матриця з 1 та 0</h2>
+        <pre><code>for (let row = 0; row &lt; n; row++) {
+  for (let column = 0; column &lt; n; column++) {
+    const value = (row + column) % 2 === 0 ? 1 : 0;
+    console.log(value);
+  }
+}</code></pre>
+        <p>Побудуйте матрицю розміром <code>n × n</code>. Рядки й стовпці чергують цифри 1 та 0.</p>
+        <button data-run="matrix">Запустити</button>
+      </article>
+
+      <article>
+        <small>ЗАВДАННЯ 2</small>
+        <h2>Геометрична прогресія</h2>
+        <pre><code>S = a + a·r + a·r² + … + a·rⁿ⁻¹
+term = a
+sum = 0
+for (let i = 0; i &lt; n; i++) {
+  sum += term;
+  term *= r;
+}</code></pre>
+        <p>Введіть перший елемент <code>a</code>, співвідношення <code>r</code> та кількість членів <code>n</code>. Програма покаже ряд і його суму.</p>
+        <button data-run="progression">Запустити</button>
+      </article>
+
+      <article class="wide">
+        <small>ЗАВДАННЯ 3</small>
+        <h2>Калькулятор у циклі</h2>
+        <pre><code>while (true) {
+  const operation = prompt("+, -, *, /, % або end");
+  if (operation === "end") break;
+
+  switch (operation) {
+    case "+": /* обчислити суму */ break;
+    case "-": /* обчислити різницю */ break;
+    case "*": /* обчислити добуток */ break;
+    case "/": /* обчислити частку */ break;
+    case "%": /* обчислити остачу */ break;
+  }
+}</code></pre>
+        <p>Вводьте операцію та два числа. Калькулятор повторює обчислення, доки не буде введено <code>end</code>.</p>
+        <button data-run="calculator">Запустити</button>
+      </article>
+    </section>
+
+    <section class="console">
+      <div class="console-head">
+        <div><small>ЖУРНАЛ ЗАПУСКУ</small><h2>Результати</h2></div>
+        <button id="clear-output" class="secondary">Очистити</button>
+      </div>
+      <p id="console-hint">Натисніть кнопку біля завдання. Результати з’являться тут і в консолі браузера.</p>
+      <div id="console-output" role="log" aria-live="polite"></div>
+    </section>
+
+    <section id="answers" class="answers">
+      <p class="eyebrow">Вихідний контроль</p>
+      <h2>Контрольні питання</h2>
+      <dl>
+        <dt>1. Які цикли в JavaScript ви використали у роботі?</dt>
+        <dd>Вкладені цикли <code>for</code> для матриці, <code>for</code> для геометричного ряду та <code>while(true)</code> для калькулятора.</dd>
+        <dt>2. У чому різниця між циклами while і do-while?</dt>
+        <dd><code>while</code> перевіряє умову перед виконанням тіла. <code>do-while</code> перевіряє її після тіла, тому виконується хоча б один раз.</dd>
+        <dt>3. Як працює оператор switch? У яких випадках його доцільно використовувати?</dt>
+        <dd><code>switch</code> порівнює вираз із варіантами <code>case</code>. Він зручний, коли потрібно вибрати одну дію з кількох фіксованих варіантів, наприклад операцію калькулятора.</dd>
+        <dt>4. Як організувати безкінечний цикл? Як вийти з нього?</dt>
+        <dd>Цикл можна записати як <code>while(true)</code>. Вийти з нього можна оператором <code>break</code>, коли користувач вводить <code>end</code>.</dd>
+        <dt>5. Як згенерувати випадкове число в JavaScript?</dt>
+        <dd>Для цілого числа від 1 до 20: <code>Math.floor(Math.random() * 20) + 1</code>.</dd>
+        <dt>6. Як побудувати вкладені цикли для створення двовимірних структур?</dt>
+        <dd>Зовнішній цикл перебирає рядки, внутрішній — стовпці. Для шахової матриці значення визначається виразом <code>(row + column) % 2</code>.</dd>
+        <dt>7. Як використовується prompt() для введення даних?</dt>
+        <dd><code>prompt()</code> показує діалог введення й повертає рядок. Його можна перетворити на число через <code>Number()</code>; скасування повертає <code>null</code>.</dd>
+        <dt>8. У чому різниця між alert() і console.log()?</dt>
+        <dd><code>alert()</code> показує модальне повідомлення користувачу. <code>console.log()</code> записує дані в консоль розробника.</dd>
+      </dl>
+    </section>
+
+    <section class="git">
+      <h2>Git і публікація</h2>
+      <p>Файли лабораторної розміщені в папці <code>lab10/</code> мого навчального репозиторію. Сторінку додано до головного меню.</p>
+      <p>GitHub: <a href="https://github.com/ChonkaMaksym/ip_labs/blob/main/lab10/index.html">сторінка лабораторної №10</a></p>
+    </section>
+  </main>
+  <footer>Чонка Максим Андрійович · ІП-41 · Лабораторна робота №10</footer>
+</body>
+</html>
