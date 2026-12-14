@@ -40,12 +40,12 @@ function finish() {
   console.groupEnd();
 }
 
-function askPositiveInteger(message) {
+function askPositiveInteger(message, max = 1000) {
   const raw = prompt(message);
   if (raw === null) return null;
   const value = Number(raw.trim());
-  if (!Number.isInteger(value) || value < 1 || value > 1000) {
-    alert('Введіть ціле число від 1 до 1000.');
+  if (!Number.isInteger(value) || value < 1 || value > max) {
+    alert('Введіть ціле число від 1 до ' + max + '.');
     return null;
   }
   return value;
@@ -64,7 +64,7 @@ function askFiniteNumber(message) {
 
 function runMatrix() {
   begin('Завдання 1. Шахова матриця');
-  const n = askPositiveInteger('Введіть розмір матриці n (1–1000):');
+  const n = askPositiveInteger('Введіть розмір матриці n (1–100):', 100);
   if (n === null) {
     print('Результат', 'Введення скасовано або некоректне.', true);
     finish();
