@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Лабораторна робота №11 з JavaScript: функції та функціональні вирази">
+  <title>ЛР №11 — Функції в JavaScript</title>
+  <link rel="stylesheet" href="../lab9/css/style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <!-- URL сторінки GitHub Pages: https://chonkamaksym.github.io/ip_labs/lab11/ -->
+  <header>
+    <a href="../" class="brand">Програмування в Internet</a>
+    <span>Чонка Максим Андрійович · ІП-41</span>
+  </header>
+  <nav aria-label="Основна навігація">
+    <a href="../">Головна</a>
+    <a href="#tasks">Завдання</a>
+    <a href="#answers">Вихідний контроль</a>
+  </nav>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Лабораторна робота №11 · Варіант 2</p>
+      <h1>Функції та функціональні вирази у JavaScript</h1>
+      <p>Іменовані функції, функціональні вирази, стрілкові функції, рекурсія, замикання та колбеки.</p>
+      <p class="meta">Виконав: Чонка Максим Андрійович · Група ІП-41 · Викладач: Ігор Тупичак</p>
+    </section>
+
+    <section class="how">
+      <h2>Як виконувати завдання</h2>
+      <ol>
+        <li>Натисніть «Запустити» біля завдання.</li>
+        <li>Введіть значення у вікнах <code>prompt()</code>.</li>
+        <li>Результати з’являться на сторінці та в консолі браузера.</li>
+        <li>Завдання 6 демонструє обробку елементів <code>Set</code> через колбек.</li>
+      </ol>
+    </section>
+
+    <section id="tasks" class="grid" aria-label="Завдання лабораторної роботи">
+      <article>
+        <small>ЗАВДАННЯ 1</small>
+        <h2>Максимум із двох чисел</h2>
+        <pre><code>function findMax(a, b) {
+  return a > b ? a : b;
+}</code></pre>
+        <p>Функція <code>findMax(a, b)</code> повертає більше з двох введених чисел.</p>
+        <button data-run="findMax">Запустити</button>
+      </article>
+
+      <article>
+        <small>ЗАВДАННЯ 2</small>
+        <h2>Функціональний вираз subtract</h2>
+        <pre><code>const subtract = function(a, b) {
+  return a - b;
+};</code></pre>
+        <p>Функціональний вираз віднімає число <code>b</code> від числа <code>a</code>.</p>
+        <button data-run="subtract">Запустити</button>
+      </article>
+
+      <article>
+        <small>ЗАВДАННЯ 3</small>
+        <h2>Стрілкова функція sqrt</h2>
+        <pre><code>const sqrt = (n) => Math.sqrt(n);</code></pre>
+        <p>Функція обчислює квадратний корінь із невід’ємного числа.</p>
+        <button data-run="sqrt">Запустити</button>
+      </article>
+
+      <article>
+        <small>ЗАВДАННЯ 4</small>
+        <h2>Рекурсивна геометрична прогресія</h2>
+        <pre><code>function geometricProgression(n, a, r) {
+  if (n === 0) return 0;
+  return a + geometricProgression(n - 1, a * r, r);
+}</code></pre>
+        <p>Обчислюється сума перших <code>n</code> членів ряду <code>a + ar + ar² + …</code>.</p>
+        <button data-run="progression">Запустити</button>
+      </article>
+
+      <article>
+        <small>ЗАВДАННЯ 5</small>
+        <h2>Замикання createDivider</h2>
+        <pre><code>function createDivider(divisor) {
+  return (number) => number / divisor;
+}</code></pre>
+        <p>Замикання зберігає дільник і повертає функцію для ділення на нього.</p>
+        <button data-run="divider">Запустити</button>
+      </article>
+
+      <article class="wide">
+        <small>ЗАВДАННЯ 6*</small>
+        <h2>Колбек для елементів Set</h2>
+        <pre><code>function processSet(set, callback) {
+  set.forEach((element) => callback(element));
+}
+
+processSet(new Set([1, 2, 3, 4]), console.log);</code></pre>
+        <p>Функція застосовує переданий колбек до кожного елемента множини. У прикладі числа подвоюються.</p>
+        <button data-run="processSet">Запустити</button>
+      </article>
+    </section>
+
+    <section class="console">
+      <div class="console-head">
+        <div><small>ЖУРНАЛ ЗАПУСКУ</small><h2>Результати</h2></div>
+        <button id="clear-output" class="secondary">Очистити</button>
+      </div>
+      <p id="console-hint">Натисніть кнопку біля завдання. Результати з’являться тут і в консолі браузера.</p>
+      <div id="console-output" role="log" aria-live="polite"></div>
+    </section>
+
+    <section id="answers" class="answers">
+      <p class="eyebrow">Вихідний контроль</p>
+      <h2>Контрольні питання</h2>
+      <dl>
+        <dt>1. Які існують способи оголошення функцій у JavaScript?</dt>
+        <dd>Іменоване оголошення <code>function name()</code>, функціональний вираз і стрілкова функція.</dd>
+        <dt>2. Що таке функціональний вираз? Чим він відрізняється від іменованої функції?</dt>
+        <dd>Це функція, присвоєна змінній. Її можна викликати після присвоєння; оголошення функції доступне завдяки hoisting до місця оголошення.</dd>
+        <dt>3. Як працює замикання (closure)?</dt>
+        <dd>Замикання зберігає доступ до змінних зовнішньої області видимості навіть після завершення зовнішньої функції.</dd>
+        <dt>4. Що таке колбек-функція? Наведіть приклади використання.</dt>
+        <dd>Колбек — функція, передана іншій функції для виклику. Приклади: <code>Set.forEach()</code>, <code>map()</code>, обробник події та <code>setTimeout()</code>.</dd>
+        <dt>5. Як реалізувати рекурсію у JavaScript?</dt>
+        <dd>Функція викликає сама себе; потрібен базовий випадок, який зупиняє рекурсію, і рекурсивний крок, що наближає до нього.</dd>
+        <dt>6. Як працює оператор ... (rest) при оголошенні функцій?</dt>
+        <dd>Параметр <code>...rest</code> збирає решту переданих аргументів у масив і має бути останнім параметром.</dd>
+        <dt>7. Як працює оператор ... (spread) у виклику функції при передаванні масиву?</dt>
+        <dd>Оператор <code>...spread</code> розгортає елементи масиву в окремі аргументи, наприклад <code>sum(...numbers)</code>.</dd>
+      </dl>
+    </section>
+
+    <section class="git">
+      <h2>Git і публікація</h2>
+      <p>Файли лабораторної розміщені в папці <code>lab11/</code> мого репозиторію. Роботу додано до головного меню.</p>
+      <p>GitHub Pages: <a href="https://chonkamaksym.github.io/ip_labs/lab11/">сторінка лабораторної №11</a></p>
+      <p>GitHub: <a href="https://github.com/ChonkaMaksym/ip_labs/blob/main/lab11/index.html">файли лабораторної №11</a></p>
+    </section>
+  </main>
+  <footer>Чонка Максим Андрійович · ІП-41 · Лабораторна робота №11</footer>
+</body>
+</html>
