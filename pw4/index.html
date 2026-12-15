@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Практична робота №4 з JavaScript: об'єкти та прототипне наслідування">
+  <title>ПР №4 — Об’єкти та прототипне наслідування</title>
+  <link rel="stylesheet" href="../lab9/css/style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <!-- URL сторінки GitHub Pages: https://chonkamaksym.github.io/ip_labs/pw4/ -->
+  <header>
+    <a href="../" class="brand">Програмування в Internet</a>
+    <span>Чонка Максим Андрійович · ІП-41</span>
+  </header>
+  <nav aria-label="Основна навігація">
+    <a href="../">Головна</a>
+    <a href="#tasks">Завдання</a>
+    <a href="#answers">Контрольні питання</a>
+  </nav>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Практична робота №4 · Варіант 2</p>
+      <h1>Об’єкти та прототипне наслідування</h1>
+      <p>Модель онлайн-магазину з товарами, замовленнями, покупцями та спільними методами прототипу.</p>
+      <p class="meta">Виконав: Чонка Максим Андрійович · Група ІП-41 · Викладач: Ігор Тупичак</p>
+    </section>
+
+    <section class="how">
+      <h2>Мета роботи</h2>
+      <p>Ознайомитися з об’єктами JavaScript, їх методами та прототипним наслідуванням. Навчитися створювати об’єкти й повторно використовувати спільні методи через прототипи.</p>
+    </section>
+
+    <section id="tasks" class="grid" aria-label="Завдання практичної роботи">
+      <article>
+        <small>ОБ’ЄКТ PRODUCT</small>
+        <h2>Товар</h2>
+        <pre><code>const product = new Product(
+  "Ноутбук", 25999, "Електроніка"
+);</code></pre>
+        <p>Містить назву, ціну й категорію. Товар успадковує спільний метод <code>getSummary()</code>.</p>
+      </article>
+      <article>
+        <small>ОБ’ЄКТ ORDER</small>
+        <h2>Замовлення</h2>
+        <pre><code>const order = new Order();
+order.addProduct(product);
+console.log(order.total);</code></pre>
+        <p>Зберігає товари, додає товар методом <code>addProduct()</code> і обчислює загальну суму.</p>
+      </article>
+      <article>
+        <small>ОБ’ЄКТ CUSTOMER</small>
+        <h2>Покупець</h2>
+        <pre><code>const customer = new Customer("Максим");
+customer.addOrder(order);
+customer.viewOrders();</code></pre>
+        <p>Зберігає замовлення покупця та повертає їх перелік методом <code>viewOrders()</code>.</p>
+      </article>
+      <article class="wide">
+        <small>ПРОТОТИПНЕ НАСЛІДУВАННЯ</small>
+        <h2>Спільні методи</h2>
+        <pre><code>Product.prototype = Object.create(Entity.prototype);
+Order.prototype = Object.create(Entity.prototype);
+Customer.prototype = Object.create(Entity.prototype);</code></pre>
+        <p>Базовий прототип <code>Entity</code> надає кожному типу об’єктів спільний метод <code>getSummary()</code>. Власні методи типів зберігаються в їхніх прототипах.</p>
+      </article>
+    </section>
+
+    <section class="console">
+      <div class="console-head">
+        <div><small>ДЕМОНСТРАЦІЯ МОДЕЛІ</small><h2>Результати</h2></div>
+        <button id="run-demo">Запустити демонстрацію</button>
+        <button id="clear-output" class="secondary">Очистити</button>
+      </div>
+      <p id="console-hint">Натисніть кнопку, щоб створити тестові товари, замовлення й покупця та побачити роботу методів.</p>
+      <div id="console-output" role="log" aria-live="polite"></div>
+    </section>
+
+    <section id="answers" class="answers">
+      <p class="eyebrow">Вихідний контроль</p>
+      <h2>Контрольні питання</h2>
+      <dl>
+        <dt>1. Що таке об’єкт у JavaScript?</dt>
+        <dd>Це набір властивостей у форматі «ключ — значення». Властивістю також може бути функція, яку називають методом.</dd>
+        <dt>2. Як створювати об’єкти різними способами?</dt>
+        <dd>За допомогою літерала <code>{}</code>, конструктора <code>new Object()</code>, функції-конструктора, класу або <code>Object.create()</code>.</dd>
+        <dt>3. Як реалізувати власний метод для об’єкта?</dt>
+        <dd>Додати до об’єкта властивість-функцію або оголосити метод у його прототипі.</dd>
+        <dt>4. Що таке прототипне наслідування?</dt>
+        <dd>Механізм, за якого об’єкт отримує доступ до властивостей і методів іншого об’єкта через свій прототип.</dd>
+      </dl>
+    </section>
+
+    <section class="git">
+      <h2>GitHub Pages</h2>
+      <p>Сторінку практичної роботи додано до головного меню репозиторію.</p>
+      <p>GitHub Pages: <a href="https://chonkamaksym.github.io/ip_labs/pw4/">практична робота №4</a></p>
+      <p>GitHub: <a href="https://github.com/ChonkaMaksym/ip_labs/blob/main/pw4/index.html">файли практичної роботи</a></p>
+    </section>
+  </main>
+  <footer>Чонка Максим Андрійович · ІП-41 · Практична робота №4</footer>
+</body>
+</html>
